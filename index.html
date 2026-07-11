@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Global Trainings - Shaxsiy Yuksalish va Sog'lomlashtirish Markazi</title>
+    <meta name="description" content="Dori-darmonsiz sog'lomlashtirish, psixologiya va shaxsiy yuksalish markazi. Interaktiv treninglar va kurslar.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c084fc',
+                            400: '#a855f7',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                            950: '#0f0720',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 1.5s infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                        'gradient-x': 'gradient-x 6s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 10px rgba(139, 92, 246, 0.2)' },
+                            '100%': { boxShadow: '0 0 25px rgba(168, 85, 247, 0.6)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-glow: rgba(139, 92, 246, 0.5);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c051a;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* ============ Scrollbar ============ */
+        ::-webkit-scrollbar { width: 9px; }
+        ::-webkit-scrollbar-track { background: #0f0720; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #8b5cf6, #d946ef);
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+
+        /* ============ Preloader ============ */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0c051a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transition: opacity 0.7s ease, visibility 0.7s ease;
+        }
+        #preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .loader-ring {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 3px solid rgba(139, 92, 246, 0.15);
+            border-top-color: #a855f7;
+            animation: preloader-spin 0.9s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @keyframes preloader-spin {
+            to { transform: rotate(360deg); }
+        }
+        .loader-logo {
+            position: absolute;
+            font-size: 26px;
+            color: #c084fc;
+            animation: loader-pulse 1.4s ease-in-out infinite;
+        }
+        @keyframes loader-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.15); opacity: 0.65; }
+        }
+
+        /* ============ Scroll Progress Bar ============ */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #8b5cf6, #d946ef, #f0abfc);
+            z-index: 100;
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.7);
+            transition: width 0.08s linear;
+        }
+
+        /* ============ Particle Canvas ============ */
+        #particle-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* ============ Cursor Aura (desktop only) ============ */
+        #cursor-aura {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.10) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.4s;
+            opacity: 0;
+        }
+
+        /* Sections above canvas */
+        header, section, footer { position: relative; z-index: 2; }
+
+        /* ============ Reveal Animation System ============ */
+        [data-reveal] {
+            opacity: 0;
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        [data-reveal="up"]    { transform: translateY(45px); }
+        [data-reveal="down"]  { transform: translateY(-45px); }
+        [data-reveal="left"]  { transform: translateX(-60px); }
+        [data-reveal="right"] { transform: translateX(60px); }
+        [data-reveal="zoom"]  { transform: scale(0.85); }
+        [data-reveal="blur"]  { filter: blur(12px); transform: translateY(25px); }
+        [data-reveal].revealed {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+            filter: blur(0);
+        }
+        /* Legacy support */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-element.active, .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============ Glassmorphism ============ */
+        .glass-card {
+            background: rgba(25, 14, 45, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+
+        /* ============ Spotlight card (mouse-follow glow) ============ */
+        .spotlight-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .spotlight-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 85, 247, 0.13), transparent 42%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .spotlight-card:hover::before { opacity: 1; }
+
+        /* ============ 3D Tilt ============ */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+        }
+
+        /* ============ Shimmer gradient text ============ */
+        .text-shimmer {
+            background: linear-gradient(90deg, #c084fc 0%, #f0abfc 25%, #8b5cf6 50%, #f0abfc 75%, #c084fc 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 4s linear infinite;
+        }
+
+        /* ============ Typewriter caret ============ */
+        .type-caret::after {
+            content: '|';
+            color: #c084fc;
+            animation: caret-blink 0.85s step-end infinite;
+            font-weight: 300;
+            margin-left: 2px;
+        }
+        @keyframes caret-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ============ Marquee ============ */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 30s linear infinite;
+        }
+        .marquee-track:hover { animation-play-state: paused; }
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ============ Timeline draw line ============ */
+        .timeline-line {
+            position: absolute;
+            left: 19px;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: rgba(139, 92, 246, 0.12);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        @media (min-width: 640px) {
+            .timeline-line { left: 50%; transform: translateX(-50%); }
+        }
+        .timeline-line-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: linear-gradient(180deg, #8b5cf6, #a855f7, #d946ef);
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.8);
+            border-radius: 3px;
+            transition: height 0.15s linear;
+        }
+
+        /* ============ Ripple effect ============ */
+        .ripple-btn { position: relative; overflow: hidden; }
+        .ripple-wave {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            transform: scale(0);
+            animation: ripple-anim 0.65s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes ripple-anim {
+            to { transform: scale(3.5); opacity: 0; }
+        }
+
+        /* ============ Breathing circle ============ */
+        .breathing-bubble { transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* ============ Nav active state ============ */
+        .nav-link.nav-active {
+            color: #c084fc !important;
+        }
+        .nav-link.nav-active::after { width: 100% !important; }
+
+        /* ============ Back to top ============ */
+        #back-to-top {
+            position: fixed;
+            bottom: 26px;
+            left: 26px;
+            z-index: 60;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(25, 14, 45, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            color: #c084fc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(16px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        #back-to-top:hover {
+            background: #7c3aed;
+            color: #fff;
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.55);
+            transform: translateY(-4px);
+        }
+        #back-to-top svg {
+            position: absolute;
+            inset: -1px;
+            transform: rotate(-90deg);
+        }
+        #back-to-top svg circle {
+            fill: none;
+            stroke: #a855f7;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-dasharray: 163;
+            stroke-dashoffset: 163;
+        }
+
+        /* ============ Parallax layers ============ */
+        .parallax-orb { will-change: transform; }
+
+        /* ============ Floating hero badge shine ============ */
+        .badge-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .badge-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -80%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.14), transparent);
+            animation: badge-sweep 3.5s ease-in-out infinite;
+        }
+        @keyframes badge-sweep {
+            0% { left: -80%; }
+            55%, 100% { left: 130%; }
+        }
+
+        /* ============ Emotion selected ============ */
+        .emotion-btn.selected {
+            border-color: #8b5cf6 !important;
+            background: rgba(139, 92, 246, 0.22) !important;
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.3);
+            transform: translateY(-3px) scale(1.04);
+        }
+
+        /* ============ Testimonial dots ============ */
+        .t-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 99px;
+            background: rgba(255,255,255,0.18);
+            transition: all 0.35s;
+            cursor: pointer;
+        }
+        .t-dot.active {
+            width: 28px;
+            background: linear-gradient(90deg, #8b5cf6, #d946ef);
+        }
+
+        /* ============ FAQ chevron ============ */
+        .faq-icon { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+        .faq-open .faq-icon { transform: rotate(135deg); }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ============ Reduced motion ============ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            [data-reveal] { opacity: 1; transform: none; filter: none; }
+        }
+    </style>
+</head>
+<body class="selection:bg-brand-500 selection:text-white">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-ring">
+            <i class="fa-solid fa-brain loader-logo"></i>
+        </div>
+        <span class="text-xs uppercase tracking-[0.35em] text-brand-300 font-semibold">Global Trainings</span>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Ambient particle background -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Cursor-following aura -->
+    <div id="cursor-aura"></div>
+
+    <!-- Navigation Header -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-500 to-fuchsia-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                    <i class="fa-solid fa-brain text-xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-brand-200 to-brand-400">Global Trainings</span>
+                    <span class="text-[9px] uppercase tracking-widest text-brand-300">Sog'lomlashtirish markazi</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#about" class="nav-link text-slate-300 hover:text-brand-300 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-400 hover:after:w-full after:transition-all">Biz Haqimizda</a>
+                <a href="#tuner" class="nav-link text-slate-300 hover:text-brand-300 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-400 hover:after:w-full after:transition-all">Interaktiv Trenajor</a>
+                <a href="#roadmap" class="nav-link text-slate-300 hover:text-brand-300 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-400 hover:after:w-full after:transition-all">Bosqichlar</a>
+                <a href="#courses" class="nav-link text-slate-300 hover:text-brand-300 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-400 hover:after:w-full after:transition-all">Kurslarimiz</a>
+                <a href="#testimonials" class="nav-link text-slate-300 hover:text-brand-300 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-brand-400 hover:after:w-full after:transition-all">Sharhlar</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="#courses" class="magnetic-btn ripple-btn px-5 py-2.5 rounded-xl bg-brand-600/30 hover:bg-brand-600 border border-brand-500/30 text-white font-medium text-sm transition-all duration-300 shadow-lg shadow-brand-500/10 hover:shadow-brand-500/40">
+                    Sog'liqni tiklash
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="menu-btn" class="md:hidden text-white hover:text-brand-300 focus:outline-none" aria-label="Menyuni ochish">
+                <i class="fa-solid fa-bars-staggered text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full glass-card border-t border-brand-500/20 py-6 px-8 flex flex-col space-y-4 shadow-xl transition-all duration-300">
+            <a href="#about" class="text-lg text-slate-200 hover:text-brand-300 py-1 border-b border-white/5">Biz Haqimizda</a>
+            <a href="#tuner" class="text-lg text-slate-200 hover:text-brand-300 py-1 border-b border-white/5">Interaktiv Trenajor</a>
+            <a href="#roadmap" class="text-lg text-slate-200 hover:text-brand-300 py-1 border-b border-white/5">Bosqichlar</a>
+            <a href="#courses" class="text-lg text-slate-200 hover:text-brand-300 py-1 border-b border-white/5">Kurslarimiz</a>
+            <a href="#testimonials" class="text-lg text-slate-200 hover:text-brand-300 py-1">Sharhlar</a>
+            <hr class="border-brand-500/10">
+            <a href="#courses" class="w-full text-center py-3 rounded-xl bg-brand-600 text-white font-medium shadow-lg">Mashg'ulotlarni boshlash</a>
+        </div>
+    </header>
+
+    <!-- Hero Area -->
+    <section id="hero" class="relative min-h-screen pt-32 pb-24 px-6 md:px-12 flex items-center justify-center overflow-hidden">
+        <!-- Parallax orbs -->
+        <div class="parallax-orb absolute top-1/4 left-10 w-96 h-96 bg-brand-800/25 rounded-full filter blur-[120px] animate-pulse-slow" data-parallax="0.25"></div>
+        <div class="parallax-orb absolute bottom-10 right-10 w-[450px] h-[450px] bg-fuchsia-900/20 rounded-full filter blur-[150px] animate-pulse-slow" data-parallax="-0.18"></div>
+        <div class="parallax-orb absolute top-10 right-1/3 w-64 h-64 bg-indigo-800/15 rounded-full filter blur-[100px]" data-parallax="0.4"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <!-- Text Content -->
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                <div data-reveal="down" class="badge-shine inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-brand-500/10 border border-brand-500/30 text-xs md:text-sm text-brand-300 uppercase tracking-widest font-semibold">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Sog'lomlashtirish & Psixologiya Integratsiyasi</span>
+                </div>
+
+                <h1 data-reveal="up" data-delay="100" class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight md:leading-none">
+                    O'z sog'lig'ingizni <br class="hidden md:block">
+                    va ichki quvvatingizni <br>
+                    <span id="typewriter" class="text-shimmer type-caret inline-block min-h-[1.2em]">dori-darmonsiz tiklang!</span>
+                </h1>
+
+                <p data-reveal="up" data-delay="200" class="text-base md:text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                    Sizning tanangizda cheksiz yashirin imkoniyatlar mavjud. Biz sizga dori-darmonsiz, kuchli psixotexnologiyalar va vizual mashqlar orqali sog'lik, xotirjamlik va muvaffaqiyatga erishishni o'rgatamiz.
+                </p>
+
+                <!-- CTA buttons -->
+                <div data-reveal="up" data-delay="300" class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#tuner" class="magnetic-btn ripple-btn w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-600 to-fuchsia-600 hover:from-brand-500 hover:to-fuchsia-500 text-white font-semibold text-center transition-all duration-300 shadow-xl shadow-brand-500/20 hover:shadow-brand-500/50 hover:-translate-y-1">
+                        <i class="fa-solid fa-circle-play mr-2"></i> Interaktiv Trenajorni Sinash
+                    </a>
+                    <a href="#courses" class="magnetic-btn ripple-btn w-full sm:w-auto px-8 py-4 rounded-2xl glass-card text-white hover:bg-white/10 font-medium text-center border border-white/10 transition-all duration-300 hover:-translate-y-1">
+                        Kurslarimiz bilan tanishish
+                    </a>
+                </div>
+
+                <!-- Animated counters -->
+                <div data-reveal="up" data-delay="400" class="pt-8 grid grid-cols-3 gap-4 border-t border-white/5 max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <p class="text-2xl md:text-3xl font-bold text-white"><span class="counter" data-count="10000" data-format="k">0</span>+</p>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Bitiruvchilar</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl md:text-3xl font-bold text-white"><span class="counter" data-count="98">0</span>%</p>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Ijobiy natija</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl md:text-3xl font-bold text-white"><span class="counter" data-count="15">0</span>+</p>
+                        <p class="text-xs text-slate-400 uppercase tracking-wider">Yillik tajriba</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Graphics Panel -->
+            <div class="lg:col-span-5 relative flex items-center justify-center" data-reveal="zoom" data-delay="250">
+                <div id="hero-orbit" class="relative w-72 h-72 md:w-96 md:h-96 rounded-full bg-gradient-to-tr from-brand-900/30 to-purple-600/20 flex items-center justify-center border border-brand-500/10 animate-float" style="transform-style: preserve-3d;">
+
+                    <!-- Center Core -->
+                    <div class="absolute w-44 h-44 rounded-full bg-brand-950 flex flex-col items-center justify-center border border-brand-500/40 shadow-inner z-10 p-4 text-center animate-glow">
+                        <i class="fa-solid fa-universal-access text-5xl text-brand-400 mb-2 animate-pulse"></i>
+                        <span class="text-[11px] uppercase tracking-widest text-brand-200 font-bold">Ichki Energiya</span>
+                        <span class="text-[9px] text-slate-400">100% tiklanish</span>
+                    </div>
+
+                    <!-- Orbiting Nodes -->
+                    <div class="absolute -top-6 left-1/4 flex flex-col items-center group animate-float">
+                        <div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-brand-300 hover:text-white border-brand-500/40 hover:bg-brand-600 hover:scale-110 transition-all shadow-lg cursor-pointer">
+                            <i class="fa-regular fa-eye text-lg"></i>
+                        </div>
+                        <span class="text-[10px] text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Ko'rish tizimi</span>
+                    </div>
+
+                    <div class="absolute bottom-4 left-4 flex flex-col items-center group animate-float-delayed">
+                        <div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-brand-300 hover:text-white border-brand-500/40 hover:bg-brand-600 hover:scale-110 transition-all shadow-lg cursor-pointer">
+                            <i class="fa-solid fa-face-smile text-lg"></i>
+                        </div>
+                        <span class="text-[10px] text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Kayfiyat nazorati</span>
+                    </div>
+
+                    <div class="absolute right-0 top-1/3 flex flex-col items-center group animate-float">
+                        <div class="w-12 h-12 rounded-full glass-card flex items-center justify-center text-brand-300 hover:text-white border-brand-500/40 hover:bg-brand-600 hover:scale-110 transition-all shadow-lg cursor-pointer">
+                            <i class="fa-solid fa-seedling text-lg"></i>
+                        </div>
+                        <span class="text-[10px] text-slate-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Yoshartirish</span>
+                    </div>
+
+                    <!-- Orbital borders -->
+                    <div class="absolute inset-4 rounded-full border border-dashed border-brand-500/20 animate-spin-slow"></div>
+                    <div class="absolute -inset-4 rounded-full border border-purple-500/10 animate-spin-slow" style="animation-direction: reverse; animation-duration: 15s;"></div>
+                </div>
+
+                <!-- Info card overlay -->
+                <div class="absolute bottom-0 right-4 glass-card p-4 rounded-2xl flex items-center space-x-3 border-brand-400/30 max-w-[220px] animate-float-delayed">
+                    <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center text-green-400">
+                        <i class="fa-solid fa-heart-pulse text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">Sog'lom Tan & Zihin</h4>
+                        <p class="text-[10px] text-slate-300">Medikamentsiz davolash</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll hint -->
+        <a href="#about" class="absolute bottom-20 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500 hover:text-brand-300 transition-colors z-20 group" aria-label="Pastga aylantiring">
+            <span class="text-[10px] uppercase tracking-[0.3em]">Aylantiring</span>
+            <div class="w-6 h-10 rounded-full border-2 border-current flex items-start justify-center p-1.5">
+                <div class="w-1 h-2 rounded-full bg-current animate-bounce"></div>
+            </div>
+        </a>
+
+        <!-- Bottom wave -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-[60px] fill-[#130926]">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,90.35,26.3,180.11,47.77,262.59,64.12,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Marquee ticker -->
+    <div class="bg-[#130926] border-y border-brand-500/10 py-4 overflow-hidden relative z-10">
+        <div class="marquee-track items-center gap-12 text-sm text-slate-400 font-medium">
+            <!-- set 1 -->
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-heart-pulse text-brand-400"></i> Dorilarsiz sog'lomlashtirish</span>
+            <span class="text-brand-600">✦</span>
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-regular fa-eye text-brand-400"></i> Ko'rish qobiliyatini tiklash</span>
+            <span class="text-brand-600">✦</span>
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-people-roof text-brand-400"></i> Oila va munosabatlar psixologiyasi</span>
+            <span class="text-brand-600">✦</span>
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-gem text-brand-400"></i> Intuitsiyani rivojlantirish</span>
+            <span class="text-brand-600">✦</span>
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-bolt text-brand-400"></i> Antistress va Biohacking</span>
+            <span class="text-brand-600">✦</span>
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-graduation-cap text-brand-400"></i> Life Coach sertifikatsiyasi</span>
+            <span class="text-brand-600">✦</span>
+            <!-- set 2 (duplicate for seamless loop) -->
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-heart-pulse text-brand-400"></i> Dorilarsiz sog'lomlashtirish</span>
+            <span class="text-brand-600">✦</span>
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-regular fa-eye text-brand-400"></i> Ko'rish qobiliyatini tiklash</span>
+            <span class="text-brand-600">✦</span>
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-people-roof text-brand-400"></i> Oila va munosabatlar psixologiyasi</span>
+            <span class="text-brand-600">✦</span>
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-gem text-brand-400"></i> Intuitsiyani rivojlantirish</span>
+            <span class="text-brand-600">✦</span>
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-bolt text-brand-400"></i> Antistress va Biohacking</span>
+            <span class="text-brand-600">✦</span>
+            <span class="flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-graduation-cap text-brand-400"></i> Life Coach sertifikatsiyasi</span>
+            <span class="text-brand-600">✦</span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 md:px-12 bg-[#130926] relative overflow-hidden">
+        <div class="parallax-orb absolute -top-20 right-0 w-80 h-80 bg-brand-700/10 rounded-full filter blur-[110px]" data-parallax="0.15"></div>
+
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="text-center max-w-3xl mx-auto space-y-4" data-reveal="up">
+                <span class="text-brand-400 font-bold uppercase tracking-widest text-xs md:text-sm">Asosiy Falsafamiz</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">The Global Trainings nima beradi?</h2>
+                <p class="text-slate-300 font-light leading-relaxed">
+                    Biz shunchaki nazariy mashg'ulotlar o'tmaymiz. Biz har bir insonning o'z tana va ruhiyat zaxiralarini ochish, kasalliklardan forig' bo'lish va ichki maqsadlariga yetish tizimini amaliy tushuntiramiz.
+                </p>
+            </div>
+
+            <!-- 4 Pillar Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Pillar 1 -->
+                <div data-reveal="up" data-delay="0" class="tilt-card spotlight-card glass-card p-8 rounded-3xl border-brand-500/10 hover:border-brand-500/40 transition-all duration-300 flex flex-col justify-between h-80 group">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center text-brand-400 group-hover:bg-brand-500 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                            <i class="fa-solid fa-hand-holding-medical text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Sog'likni Tiklash</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed font-light">
+                            Dorilarsiz qon bosimi, immunitet, umurtqa pog'onasi muammolari va surunkali kasalliklarni bartaraf etish.
+                        </p>
+                    </div>
+                    <span class="text-xs text-brand-400 font-semibold group-hover:underline cursor-pointer">Batafsil <i class="fa-solid fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform inline-block"></i></span>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div data-reveal="up" data-delay="120" class="tilt-card spotlight-card glass-card p-8 rounded-3xl border-brand-500/10 hover:border-brand-500/40 transition-all duration-300 flex flex-col justify-between h-80 group">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center text-brand-400 group-hover:bg-brand-500 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                            <i class="fa-solid fa-eye text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Ko'rish Qobiliyati</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed font-light">
+                            Uzoqni va yaqinni ko'rishdagi nuqsonlarni dori va jarrohlik amaliyotisiz, maxsus mashqlar yordamida qayta tiklash.
+                        </p>
+                    </div>
+                    <span class="text-xs text-brand-400 font-semibold group-hover:underline cursor-pointer">Batafsil <i class="fa-solid fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform inline-block"></i></span>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div data-reveal="up" data-delay="240" class="tilt-card spotlight-card glass-card p-8 rounded-3xl border-brand-500/10 hover:border-brand-500/40 transition-all duration-300 flex flex-col justify-between h-80 group">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center text-brand-400 group-hover:bg-brand-500 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                            <i class="fa-solid fa-people-roof text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Oila va Munosabatlar</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed font-light">
+                            Er-xotin munosabatlaridagi inqiroz, ota-ona va farzand orasidagi mojarolarni tizimli tahlil qilish.
+                        </p>
+                    </div>
+                    <span class="text-xs text-brand-400 font-semibold group-hover:underline cursor-pointer">Batafsil <i class="fa-solid fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform inline-block"></i></span>
+                </div>
+
+                <!-- Pillar 4 -->
+                <div data-reveal="up" data-delay="360" class="tilt-card spotlight-card glass-card p-8 rounded-3xl border-brand-500/10 hover:border-brand-500/40 transition-all duration-300 flex flex-col justify-between h-80 group">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-500/10 flex items-center justify-center text-brand-400 group-hover:bg-brand-500 group-hover:text-white group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                            <i class="fa-solid fa-gem text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Shaxsiy Intuitsiya</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed font-light">
+                            Ichki sezgi va intuitsiyani rivojlantirish orqali hayotdagi to'g'ri va samarali qarorlarni oldindan his qilish.
+                        </p>
+                    </div>
+                    <span class="text-xs text-brand-400 font-semibold group-hover:underline cursor-pointer">Batafsil <i class="fa-solid fa-arrow-right ml-1 group-hover:translate-x-1 transition-transform inline-block"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Tuner Section -->
+    <section id="tuner" class="py-24 px-6 md:px-12 bg-[#0c051a] relative overflow-hidden">
+        <div class="parallax-orb absolute top-1/3 -left-24 w-96 h-96 bg-fuchsia-800/10 rounded-full filter blur-[130px]" data-parallax="-0.2"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            <!-- Left Info -->
+            <div class="lg:col-span-5 space-y-6" data-reveal="left">
+                <span class="text-brand-400 font-bold uppercase tracking-widest text-sm flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-ping"></span> Live Interaktiv Sinov
+                </span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">
+                    Ruhiy holatingizni va Diqqat tahlilingizni hozir sinab ko'ring
+                </h2>
+                <p class="text-slate-300 font-light leading-relaxed">
+                    Bizning ushbu mini-trenajorimiz sizning hozirgi hissiy muvozanatingiz hamda ko'z-diqqat faolligingizni o'lchashga yordam beradi. 3 ta bosqichni ketma-ket bajaring va natijangizga mos shaxsiy tavsiyani qo'lga kiriting.
+                </p>
+                <div class="space-y-3 pt-2">
+                    <div class="flex items-center space-x-3" data-reveal="left" data-delay="100">
+                        <div class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center text-xs font-bold">1</div>
+                        <span class="text-sm text-slate-300">Kayfiyat va his-tuyg'u holatini qayd etish</span>
+                    </div>
+                    <div class="flex items-center space-x-3" data-reveal="left" data-delay="200">
+                        <div class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center text-xs font-bold">2</div>
+                        <span class="text-sm text-slate-300">Nafas ritmini normallashtirish va xotirjamlik mashqi</span>
+                    </div>
+                    <div class="flex items-center space-x-3" data-reveal="left" data-delay="300">
+                        <div class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center text-xs font-bold">3</div>
+                        <span class="text-sm text-slate-300">Vizual va diqqat tezligi o'yini (Brilliant tizimi asosida)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Interactive Sandbox -->
+            <div class="lg:col-span-7" data-reveal="right" data-delay="150">
+                <div class="spotlight-card glass-card rounded-[32px] p-8 border-brand-500/20 shadow-2xl relative overflow-hidden min-h-[500px] flex flex-col justify-between">
+
+                    <!-- Progress Header -->
+                    <div class="flex items-center justify-between border-b border-white/5 pb-4 relative z-10">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs uppercase tracking-wider text-slate-400">Sinov Bosqichi:</span>
+                            <span id="tuner-step-indicator" class="text-xs font-bold text-brand-300 bg-brand-500/10 px-2.5 py-1 rounded-full">1 / 3</span>
+                        </div>
+                        <div class="w-1/2 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="tuner-progress-bar" class="w-1/3 h-full bg-gradient-to-r from-brand-500 to-fuchsia-500 transition-all duration-500"></div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 1: Emotion Log -->
+                    <div id="tuner-step-1" class="py-6 space-y-6 flex-grow flex flex-col justify-center relative z-10">
+                        <h3 class="text-xl font-bold text-center text-white">Hozirda o'zingizni qanday his qilyapsiz?</h3>
+                        <p class="text-xs text-slate-300 text-center">Tashqi holatingiz ichki energiyangiz ko'zgusidir. Eng mos keladiganini tanlang:</p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
+                            <button onclick="setEmotion('charchoq', this)" class="emotion-btn flex flex-col items-center justify-center p-4 rounded-2xl border border-white/5 bg-white/5 hover:bg-brand-500/10 hover:border-brand-500/30 hover:-translate-y-1 transition-all duration-300">
+                                <span class="text-3xl mb-2">😴</span>
+                                <span class="text-xs font-medium text-slate-300">Charchagan</span>
+                            </button>
+                            <button onclick="setEmotion('stress', this)" class="emotion-btn flex flex-col items-center justify-center p-4 rounded-2xl border border-white/5 bg-white/5 hover:bg-brand-500/10 hover:border-brand-500/30 hover:-translate-y-1 transition-all duration-300">
+                                <span class="text-3xl mb-2">🤯</span>
+                                <span class="text-xs font-medium text-slate-300">Stressda</span>
+                            </button>
+                            <button onclick="setEmotion('tinch', this)" class="emotion-btn flex flex-col items-center justify-center p-4 rounded-2xl border border-white/5 bg-white/5 hover:bg-brand-500/10 hover:border-brand-500/30 hover:-translate-y-1 transition-all duration-300">
+                                <span class="text-3xl mb-2">🧘‍♂️</span>
+                                <span class="text-xs font-medium text-slate-300">Xotirjam</span>
+                            </button>
+                            <button onclick="setEmotion('baxtli', this)" class="emotion-btn flex flex-col items-center justify-center p-4 rounded-2xl border border-white/5 bg-white/5 hover:bg-brand-500/10 hover:border-brand-500/30 hover:-translate-y-1 transition-all duration-300">
+                                <span class="text-3xl mb-2">😊</span>
+                                <span class="text-xs font-medium text-slate-300">Xursand</span>
+                            </button>
+                            <button onclick="setEmotion('kuchli', this)" class="emotion-btn flex flex-col items-center justify-center p-4 col-span-2 sm:col-span-1 rounded-2xl border border-white/5 bg-white/5 hover:bg-brand-500/10 hover:border-brand-500/30 hover:-translate-y-1 transition-all duration-300">
+                                <span class="text-3xl mb-2">⚡</span>
+                                <span class="text-xs font-medium text-slate-300">Ushqunli</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: Breathing -->
+                    <div id="tuner-step-2" class="hidden py-6 space-y-6 flex-grow flex flex-col justify-center items-center relative z-10">
+                        <h3 class="text-xl font-bold text-center text-white">Nafas Muvozanati Mashqi</h3>
+                        <p id="breath-instructions" class="text-sm text-brand-300 font-semibold text-center h-6">Nafas olishga tayyorlaning...</p>
+
+                        <div class="relative w-48 h-48 flex items-center justify-center">
+                            <div id="breathing-circle-outer" class="breathing-bubble absolute inset-0 rounded-full bg-brand-500/10 border border-brand-500/30 animate-pulse"></div>
+                            <div id="breathing-circle" class="breathing-bubble w-24 h-24 rounded-full bg-gradient-to-r from-brand-600 to-fuchsia-600 flex items-center justify-center text-white font-bold shadow-2xl shadow-brand-500/40">
+                                <span id="breath-seconds" class="text-2xl">4</span>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-2">
+                            <button onclick="startBreathing()" id="breath-start-btn" class="ripple-btn px-5 py-2.5 rounded-xl bg-brand-500 text-white font-medium text-sm hover:bg-brand-600 transition-colors">
+                                Mashqni boshlash
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Reaction Game -->
+                    <div id="tuner-step-3" class="hidden py-6 space-y-6 flex-grow flex flex-col justify-center relative z-10">
+                        <h3 class="text-xl font-bold text-center text-white">Diqqat va Reaksiya Testi</h3>
+                        <p class="text-xs text-slate-300 text-center">Glow-element paydo bo'lganda tezlik bilan uni bosing (Sizda 10 soniya bor!)</p>
+
+                        <div class="relative w-full h-44 bg-brand-950/60 rounded-2xl border border-white/5 overflow-hidden" id="game-arena">
+                            <div id="glowing-target" onclick="hitTarget()" class="absolute w-8 h-8 rounded-full bg-gradient-to-r from-brand-400 to-fuchsia-400 border border-white shadow-lg cursor-pointer transition-all duration-300 flex items-center justify-center transform scale-0">
+                                <div class="w-3 h-3 rounded-full bg-white animate-ping"></div>
+                            </div>
+                            <div id="game-start-panel" class="absolute inset-0 flex flex-col items-center justify-center bg-black/40 backdrop-blur-sm">
+                                <button onclick="startGame()" class="ripple-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg hover:shadow-brand-500/30 transition-all">
+                                    Start Test
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-center px-2">
+                            <span class="text-xs text-slate-400">To'plangan ochko: <strong id="game-score" class="text-brand-300">0</strong></span>
+                            <span class="text-xs text-slate-400">Vaqt: <strong id="game-timer" class="text-brand-300">10s</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: Diagnosis -->
+                    <div id="tuner-step-4" class="hidden py-6 space-y-6 flex-grow flex flex-col justify-center text-center relative z-10">
+                        <div class="w-16 h-16 rounded-full bg-green-500/15 text-green-400 flex items-center justify-center text-3xl mx-auto animate-bounce">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-2xl font-bold text-white">Sizning Psixofiziologik Holatingiz</h3>
+                            <p id="diagnosis-text" class="text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
+                                Yuklanmoqda...
+                            </p>
+                        </div>
+
+                        <div id="rec-course-card" class="glass-card p-4 rounded-2xl border-brand-500/20 max-w-sm mx-auto text-left flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-brand-500 flex items-center justify-center text-white text-xl">
+                                <i class="fa-solid fa-spa"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <span class="text-[9px] uppercase tracking-wider text-brand-300 font-bold">Mos Keladigan Kurs:</span>
+                                <h4 id="rec-course-title" class="text-sm font-bold text-white">Sog'lomlashtirish 1-Bosqich</h4>
+                                <p class="text-[10px] text-slate-400">Tez tiklanish tizimi</p>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center space-x-3">
+                            <button onclick="restartTuner()" class="px-4 py-2 rounded-xl border border-white/10 hover:bg-white/5 text-xs text-slate-300">
+                                Qayta Sinash
+                            </button>
+                            <a href="#courses" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition-colors">
+                                Kursni Faollashtirish
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Nav bar -->
+                    <div class="flex justify-between items-center pt-4 border-t border-white/5 mt-4 relative z-10" id="tuner-nav">
+                        <button onclick="prevStep()" id="tuner-prev-btn" class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors invisible">
+                            <i class="fa-solid fa-chevron-left mr-1"></i> Orqaga
+                        </button>
+                        <button onclick="nextStep()" id="tuner-next-btn" class="ripple-btn px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-xs transition-all">
+                            Keyingi bosqich <i class="fa-solid fa-chevron-right ml-1"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="py-24 px-6 md:px-12 bg-[#130926] relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(#8b5cf6_1px,transparent_1px)] [background-size:16px_16px] opacity-10"></div>
+
+        <div class="max-w-5xl mx-auto space-y-16 relative z-10">
+            <div class="text-center max-w-2xl mx-auto space-y-4" data-reveal="up">
+                <span class="text-brand-400 font-bold uppercase tracking-widest text-xs md:text-sm">Rivojlanish Yo'li</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">O'z-o'zini tiklash bosqichlari</h2>
+                <p class="text-slate-300 font-light">
+                    Brilliant platformasi kabi tizimli, bosqichma-bosqich o'quv dasturi. Har bir bosqich sizning ichki muvozanatingiz va biologik zaxiralaringizni tiklashga yo'naltirilgan.
+                </p>
+            </div>
+
+            <!-- Timeline with animated draw line -->
+            <div id="timeline-wrap" class="relative pl-6 sm:pl-0 space-y-12">
+                <div class="timeline-line"><div class="timeline-line-fill" id="timeline-fill"></div></div>
+
+                <!-- Step 1 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between group" data-reveal="left">
+                    <div class="absolute left-0 sm:left-1/2 sm:-translate-x-1/2 w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold shadow-lg shadow-brand-500/40 z-20 transition-all duration-300 group-hover:scale-125 group-hover:shadow-brand-500/70">
+                        1
+                    </div>
+                    <div class="w-full sm:w-[45%] pl-10 sm:pl-0 text-left sm:text-right sm:pr-8">
+                        <div class="tilt-card spotlight-card glass-card p-6 rounded-2xl border-brand-500/20 hover:border-brand-500/50 transition-all">
+                            <span class="text-xs font-bold text-brand-300 uppercase tracking-widest">10 kunlik intensiv</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Sog'lomlashtirish kursi (1-bosqich)</h3>
+                            <p class="text-sm text-slate-300 mt-2 font-light leading-relaxed">
+                                Jismoniy salomatlikni tiklash: ko'z mashqlari, umurtqa va bo'g'im gimnastikalari, asab tizimini mustahkamlash, ichki a'zolar tozalanishi va immunitetni kuchaytirish.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="hidden sm:block w-[45%]"></div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between group" data-reveal="right">
+                    <div class="absolute left-0 sm:left-1/2 sm:-translate-x-1/2 w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center font-bold shadow-lg shadow-purple-500/40 z-20 transition-all duration-300 group-hover:scale-125 group-hover:shadow-purple-500/70">
+                        2
+                    </div>
+                    <div class="hidden sm:block w-[45%] pr-8"></div>
+                    <div class="w-full sm:w-[45%] pl-10 sm:pl-8 text-left">
+                        <div class="tilt-card spotlight-card glass-card p-6 rounded-2xl border-purple-500/20 hover:border-purple-500/50 transition-all">
+                            <span class="text-xs font-bold text-purple-300 uppercase tracking-widest">Kengaytirilgan Bosqich</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Intuitsiya va Maqsadlarni belgilash (2-bosqich)</h3>
+                            <p class="text-sm text-slate-300 mt-2 font-light leading-relaxed">
+                                Intuitsiya mashg'ulotlari, ruhiy to'siqlarni yorib o'tish, hayot yo'lini anglash hamda maqsadlarni shakllantirish orqali kelajak qarorlarini xatosiz his qilish ko'nikmasi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center justify-between group" data-reveal="left">
+                    <div class="absolute left-0 sm:left-1/2 sm:-translate-x-1/2 w-10 h-10 rounded-full bg-fuchsia-600 text-white flex items-center justify-center font-bold shadow-lg shadow-fuchsia-500/40 z-20 transition-all duration-300 group-hover:scale-125 group-hover:shadow-fuchsia-500/70">
+                        3
+                    </div>
+                    <div class="w-full sm:w-[45%] pl-10 sm:pl-0 text-left sm:text-right sm:pr-8">
+                        <div class="tilt-card spotlight-card glass-card p-6 rounded-2xl border-fuchsia-500/20 hover:border-fuchsia-500/50 transition-all">
+                            <span class="text-xs font-bold text-fuchsia-300 uppercase tracking-widest">Master-klass format</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Moliyaviy Erkinlik & Shaxsiy Rivojlanish</h3>
+                            <p class="text-sm text-slate-300 mt-2 font-light leading-relaxed">
+                                Energiya muvozanatini boshqarish, muvaffaqiyat va farovonlik energiyasini jalb qilish sirlari, professional hamda shaxsiy liderlikni tiklash darslari.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="hidden sm:block w-[45%]"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-24 px-6 md:px-12 bg-[#0c051a] relative overflow-hidden">
+        <div class="parallax-orb absolute -bottom-32 left-1/4 w-[500px] h-[500px] bg-brand-800/10 rounded-full filter blur-[140px]" data-parallax="0.12"></div>
+
+        <div class="max-w-7xl mx-auto space-y-12">
+
+            <!-- Header with filters -->
+            <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6" data-reveal="up">
+                <div class="space-y-3">
+                    <span class="text-brand-400 font-bold uppercase tracking-widest text-xs md:text-sm">Kurslarimiz & Treninglar</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">O'zingizga mos dasturni tanlang</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterCourses('barchasi', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-brand-500 text-white border border-brand-500/20 transition-all">
+                        Barchasi
+                    </button>
+                    <button onclick="filterCourses('soglik', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white border border-white/5 hover:border-white/10 transition-all">
+                        Sog'lik & Ko'rish
+                    </button>
+                    <button onclick="filterCourses('oila', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white border border-white/5 hover:border-white/10 transition-all">
+                        Oila & Munosabatlar
+                    </button>
+                    <button onclick="filterCourses('biznes', this)" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white border border-white/5 hover:border-white/10 transition-all">
+                        Biznes & Biohacking
+                    </button>
+                </div>
+            </div>
+
+            <!-- Course Grid -->
+            <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Course 1 -->
+                <div data-reveal="up" data-delay="0" class="course-card tilt-card spotlight-card glass-card rounded-[28px] overflow-hidden border-brand-500/10 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-category="soglik">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-brand-950 via-brand-900 to-purple-800 flex items-center justify-center text-white relative course-cover transition-transform duration-500">
+                            <i class="fa-solid fa-heart-pulse text-6xl text-brand-300 animate-pulse"></i>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-500 text-white text-[10px] uppercase font-bold tracking-wider shadow-lg">Eng mashhur</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-brand-300">
+                            <span><i class="fa-regular fa-clock mr-1"></i> 10 kun (Har kuni 3 soat)</span>
+                            <span><i class="fa-solid fa-star mr-1 text-yellow-400"></i> 4.9 (480 sharh)</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Dori-darmonsiz Sog'lomlashtirish Kursi</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light">
+                            Tana umumiy holatini tiklash, ko'rish, eshitish, umurtqa pog'onasi muammolari bilan chuqur ishlash.
+                        </p>
+                        <div class="space-y-1.5 pt-2">
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Dorilarsiz tiklanish
+                            </div>
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Mashqlar to'plami va darslik
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-white/5 flex items-center justify-between bg-black/20">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase tracking-widest block">Narxi:</span>
+                            <span class="text-lg font-bold text-white">1 500 000 UZS</span>
+                        </div>
+                        <button onclick="openEnrollModal('Dori-darmonsiz Sog\'lomlashtirish Kursi', '1 500 000 UZS')" class="ripple-btn px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition-colors">
+                            Yozilish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div data-reveal="up" data-delay="120" class="course-card tilt-card spotlight-card glass-card rounded-[28px] overflow-hidden border-brand-500/10 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-category="soglik">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-brand-950 via-purple-950 to-fuchsia-800 flex items-center justify-center text-white relative course-cover transition-transform duration-500">
+                            <i class="fa-solid fa-eye text-6xl text-fuchsia-300"></i>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-fuchsia-500 text-white text-[10px] uppercase font-bold tracking-wider shadow-lg">Intuitiv</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-brand-300">
+                            <span><i class="fa-regular fa-clock mr-1"></i> 7 kun</span>
+                            <span><i class="fa-solid fa-star mr-1 text-yellow-400"></i> 4.8 (320 sharh)</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Intuitsiyani Rivojlantirish & Qalb</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light">
+                            Ichki sezgilar faoliyatini ishga solish, hayotiy strategik qarorlarni tana darajasida his etish san'ati.
+                        </p>
+                        <div class="space-y-1.5 pt-2">
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Sezgi organlari gimnastikasi
+                            </div>
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Ichki qo'rquvlarni kechirish
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-white/5 flex items-center justify-between bg-black/20">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase tracking-widest block">Narxi:</span>
+                            <span class="text-lg font-bold text-white">1 500 000 UZS</span>
+                        </div>
+                        <button onclick="openEnrollModal('Intuitsiyani Rivojlantirish & Qalb', '1 500 000 UZS')" class="ripple-btn px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition-colors">
+                            Yozilish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div data-reveal="up" data-delay="240" class="course-card tilt-card spotlight-card glass-card rounded-[28px] overflow-hidden border-brand-500/10 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-category="oila">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-brand-950 via-slate-900 to-indigo-900 flex items-center justify-center text-white relative course-cover transition-transform duration-500">
+                            <i class="fa-solid fa-people-roof text-6xl text-indigo-300"></i>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-indigo-500 text-white text-[10px] uppercase font-bold tracking-wider shadow-lg">Munosabatlar</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-brand-300">
+                            <span><i class="fa-regular fa-clock mr-1"></i> 5 kun</span>
+                            <span><i class="fa-solid fa-star mr-1 text-yellow-400"></i> 4.9 (180 sharh)</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Oila va Juftliklar Ma'naviy Baxti</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light">
+                            Er va xotin orasidagi munosabat muammolarini psixologik hamda energetik jihatdan tiklash, farzandlar tarbiyasi.
+                        </p>
+                        <div class="space-y-1.5 pt-2">
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Nizolarni yechish ssenariylari
+                            </div>
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Ma'naviy va jinsiy yaqinlik
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-white/5 flex items-center justify-between bg-black/20">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase tracking-widest block">Narxi:</span>
+                            <span class="text-lg font-bold text-white">1 800 000 UZS</span>
+                        </div>
+                        <button onclick="openEnrollModal('Oila va Juftliklar Ma\'naviy Baxti', '1 800 000 UZS')" class="ripple-btn px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition-colors">
+                            Yozilish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div data-reveal="up" data-delay="0" class="course-card tilt-card spotlight-card glass-card rounded-[28px] overflow-hidden border-brand-500/10 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-category="biznes">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-brand-950 via-teal-950 to-brand-800 flex items-center justify-center text-white relative course-cover transition-transform duration-500">
+                            <i class="fa-solid fa-bolt text-6xl text-teal-300 animate-bounce"></i>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-teal-500 text-white text-[10px] uppercase font-bold tracking-wider shadow-lg">Yangi</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-brand-300">
+                            <span><i class="fa-regular fa-clock mr-1"></i> 3 kunlik intensiv</span>
+                            <span><i class="fa-solid fa-star mr-1 text-yellow-400"></i> 5.0 (92 sharh)</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Antistress, Bioxaking va Meditatsiya</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light">
+                            Haddan tashqari charchoqdan bir necha soatda chiqish, tana resurslarini to'ldirish, aqlni tozalash mashg'uloti.
+                        </p>
+                        <div class="space-y-1.5 pt-2">
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Tungi uyqu sifati bioxakingi
+                            </div>
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Emotsional burn-out oldini olish
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-white/5 flex items-center justify-between bg-black/20">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase tracking-widest block">Narxi:</span>
+                            <span class="text-lg font-bold text-white">1 200 000 UZS</span>
+                        </div>
+                        <button onclick="openEnrollModal('Antistress, Bioxaking va Meditatsiya', '1 200 000 UZS')" class="ripple-btn px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition-colors">
+                            Yozilish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div data-reveal="up" data-delay="120" class="course-card tilt-card spotlight-card glass-card rounded-[28px] overflow-hidden border-brand-500/10 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-category="biznes">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-brand-950 via-yellow-950 to-brand-800 flex items-center justify-center text-white relative course-cover transition-transform duration-500">
+                            <i class="fa-solid fa-graduation-cap text-6xl text-yellow-300"></i>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-yellow-500 text-black text-[10px] uppercase font-bold tracking-wider shadow-lg">Professional</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-brand-300">
+                            <span><i class="fa-regular fa-clock mr-1"></i> 3 oy</span>
+                            <span><i class="fa-solid fa-star mr-1 text-yellow-400"></i> 4.9 (140 sharh)</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Professional Life Coach Tayyorlash</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light">
+                            Psixologiya hamda insonlarni rivojlantirishga qiziquvchilar uchun xalqaro standartlar asosida mutaxassislik kursi.
+                        </p>
+                        <div class="space-y-1.5 pt-2">
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Rasmiy sertifikat va litsenziya
+                            </div>
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Shaxsiy amaliyotlar va superviziya
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-white/5 flex items-center justify-between bg-black/20">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase tracking-widest block">Narxi:</span>
+                            <span class="text-lg font-bold text-white">12 000 000 UZS</span>
+                        </div>
+                        <button onclick="openEnrollModal('Professional Life Coach Tayyorlash', '12 000 000 UZS')" class="ripple-btn px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition-colors">
+                            Yozilish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Course 6 -->
+                <div data-reveal="up" data-delay="240" class="course-card tilt-card spotlight-card glass-card rounded-[28px] overflow-hidden border-brand-500/10 flex flex-col justify-between hover:border-brand-500/40 hover:shadow-xl hover:shadow-brand-500/10 transition-all duration-300" data-category="biznes">
+                    <div class="relative overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-tr from-brand-950 via-purple-950 to-brand-900 flex items-center justify-center text-white relative course-cover transition-transform duration-500">
+                            <i class="fa-solid fa-crown text-6xl text-purple-400 animate-pulse"></i>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-purple-500 text-white text-[10px] uppercase font-bold tracking-wider shadow-lg">Eksklyuziv</span>
+                        </div>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-brand-300">
+                            <span><i class="fa-solid fa-user-tie mr-1"></i> Shaxsiy</span>
+                            <span><i class="fa-solid fa-star mr-1 text-yellow-400"></i> 5.0 (30 sharh)</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-tight">Yillik VIP Shaxsiy Kuzatuv & Biohacking</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed font-light">
+                            Ustozi Dilshod Mannapov boshchiligida to'liq individual sog'lomlashtirish, tana tozalanishi va biznes strategiyalari.
+                        </p>
+                        <div class="space-y-1.5 pt-2">
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> 24/7 shaxsiy aloqa va konsultatsiya
+                            </div>
+                            <div class="flex items-center text-xs text-slate-400">
+                                <i class="fa-solid fa-circle-check text-green-400 mr-2"></i> Shaxsiy safarlar va darslar
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 border-t border-white/5 flex items-center justify-between bg-black/20">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase tracking-widest block">Narxi:</span>
+                            <span class="text-lg font-bold text-white">30 000 000 UZS</span>
+                        </div>
+                        <button onclick="openEnrollModal('Yillik VIP Shaxsiy Kuzatuv & Biohacking', '30 000 000 UZS')" class="ripple-btn px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-xs transition-colors">
+                            Yozilish
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="trainers" class="py-24 px-6 md:px-12 bg-[#130926] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            <!-- Mentor showcase -->
+            <div class="lg:col-span-6 relative flex items-center justify-center" data-reveal="left">
+                <div class="absolute w-72 h-72 bg-brand-600/10 rounded-full filter blur-3xl"></div>
+
+                <div class="tilt-card spotlight-card relative glass-card p-8 rounded-[36px] border-brand-500/20 max-w-md w-full shadow-2xl">
+                    <div class="flex flex-col items-center text-center space-y-4">
+                        <div class="w-32 h-32 rounded-full bg-gradient-to-tr from-brand-500 to-fuchsia-500 flex items-center justify-center text-white text-5xl font-extrabold shadow-xl animate-glow">
+                            DM
+                        </div>
+                        <div class="space-y-1">
+                            <h3 class="text-2xl font-extrabold text-white">Dilshod Mannapov</h3>
+                            <span class="text-xs uppercase tracking-widest text-brand-300 font-bold">Xalqaro darajali yo'lboshchi, ustozi</span>
+                        </div>
+                        <p class="text-sm text-slate-300 font-light leading-relaxed">
+                            "Salomatlik va baxt — bu tanlovdir. Har bir inson o'z dardi va muammolariga yechimni o'zining ichki rezervidan topa oladi. Biz faqat kalitlarni ulashamiz."
+                        </p>
+                        <div class="w-full text-left bg-black/20 p-4 rounded-2xl space-y-2 border border-white/5">
+                            <div class="flex items-center text-xs text-slate-300">
+                                <i class="fa-solid fa-certificate text-brand-400 mr-2"></i> Norbekov Tizimi Sertifikatlangan To'liq Treneri
+                            </div>
+                            <div class="flex items-center text-xs text-slate-300">
+                                <i class="fa-solid fa-user-group text-brand-400 mr-2"></i> <span class="counter mr-1" data-count="15000" data-format="comma">0</span>+ dan ortiq muvaffaqiyatli bitiruvchilar
+                            </div>
+                            <div class="flex items-center text-xs text-slate-300">
+                                <i class="fa-solid fa-globe text-brand-400 mr-2"></i> O'zbekiston, MDH va xorijda mualliflik safarlari
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feruza card -->
+                <div class="absolute -bottom-6 -right-4 glass-card p-4 rounded-2xl border-purple-500/30 max-w-[200px] hidden sm:flex items-center space-x-3 shadow-xl animate-float-delayed">
+                    <div class="w-10 h-10 rounded-full bg-fuchsia-500 flex items-center justify-center text-white font-bold text-sm">
+                        F
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-white">Feruza</h4>
+                        <p class="text-[10px] text-slate-300">Bosh Tashkilotchi & Koordinator</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info column -->
+            <div class="lg:col-span-6 space-y-6" data-reveal="right" data-delay="150">
+                <span class="text-brand-400 font-bold uppercase tracking-widest text-xs md:text-sm">Bizning Ustozlar</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Professional va qalb bilan yondashuv</h2>
+                <p class="text-slate-300 font-light leading-relaxed">
+                    The Global Trainings - bu shunchaki quruq darslar emas. Bizning har bir darsimiz ma'naviy qadriyatlarimiz, milliy o'zligimiz va jahon standartidagi zamonaviy psixologik amaliyotlar uyg'unligidan iborat. Ustozimiz Dilshod Mannapov hamda administratorimiz Feruza sizga ro'yxatdan o'tishdan boshlab to to'liq natijaga erishguncha hamrohlik qilishadi.
+                </p>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="spotlight-card p-4 bg-brand-500/5 rounded-2xl border border-brand-500/10 hover:border-brand-500/30 hover:-translate-y-1 transition-all duration-300" data-reveal="up" data-delay="250">
+                        <i class="fa-solid fa-shield-heart text-2xl text-brand-300 mb-2"></i>
+                        <h4 class="text-sm font-bold text-white">Insonparvarlik</h4>
+                        <p class="text-xs text-slate-400 mt-1">Har bir ishtirokchining dardini o'zimizniki kabi his qilamiz.</p>
+                    </div>
+                    <div class="spotlight-card p-4 bg-brand-500/5 rounded-2xl border border-brand-500/10 hover:border-brand-500/30 hover:-translate-y-1 transition-all duration-300" data-reveal="up" data-delay="350">
+                        <i class="fa-solid fa-hourglass-half text-2xl text-brand-300 mb-2"></i>
+                        <h4 class="text-sm font-bold text-white">Natijagacha Kuzatish</h4>
+                        <p class="text-xs text-slate-400 mt-1">Kurs tugasa ham guruhlarimizda muloqot va qo'llab-quvvatlash to'xtamaydi.</p>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <a href="#courses" class="inline-flex items-center space-x-2 text-brand-400 font-bold hover:text-brand-300 group transition-colors">
+                        <span>Mashg'ulotlar jadvalini ko'rish</span>
+                        <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 px-6 md:px-12 bg-[#0c051a] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto space-y-12">
+
+            <div class="text-center max-w-2xl mx-auto space-y-3" data-reveal="up">
+                <span class="text-brand-400 font-bold uppercase tracking-widest text-xs md:text-sm">Muvaffaqiyatlarimiz</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">O'zgarishlar va natijalar kuchi</h2>
+                <p class="text-slate-300 font-light text-sm">
+                    Ishtirokchilarimizning darslardan so'ng hayotlari va sog'liqlari qanchalik o'zgargani haqidagi fikrlari.
+                </p>
+            </div>
+
+            <!-- Slider -->
+            <div class="relative overflow-hidden" data-reveal="up" data-delay="150" id="testimonial-viewport">
+                <div id="testimonial-container" class="flex transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] gap-6" style="transform: translateX(0px);">
+
+                    <!-- Review 1 -->
+                    <div class="t-card min-w-full md:min-w-[48%] lg:min-w-[31%] spotlight-card glass-card p-8 rounded-3xl border-brand-500/10 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex space-x-1 text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed font-light">
+                                "Ko'rish qobiliyatim -3.5 edi, 10 kunlik intensivdan keyin hozir ko'zoynak taqmayapman. Ustoz Dilshod Mannapov bergan vizual va ruhiy mashqlar haqiqiy mo'jiza ekan. Rahmat!"
+                            </p>
+                        </div>
+                        <div class="flex items-center space-x-3 pt-4 border-t border-white/5">
+                            <div class="w-10 h-10 rounded-full bg-brand-500 flex items-center justify-center text-white font-bold text-xs">
+                                AK
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Alisher Kobilov</h4>
+                                <p class="text-[10px] text-slate-400">Toshkent sh., 32 yosh</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 2 -->
+                    <div class="t-card min-w-full md:min-w-[48%] lg:min-w-[31%] spotlight-card glass-card p-8 rounded-3xl border-brand-500/10 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex space-x-1 text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed font-light">
+                                "Oilamiz ajrim yoqasida edi. Munosabatlar kursidan keyin erim bilan bir-birimizni butunlay boshqacha tushuna boshladik. Hozir tinchlik va totuvlik hukmron."
+                            </p>
+                        </div>
+                        <div class="flex items-center space-x-3 pt-4 border-t border-white/5">
+                            <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold text-xs">
+                                SA
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Sevara Ahrorova</h4>
+                                <p class="text-[10px] text-slate-400">Samarqand sh., 28 yosh</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 3 -->
+                    <div class="t-card min-w-full md:min-w-[48%] lg:min-w-[31%] spotlight-card glass-card p-8 rounded-3xl border-brand-500/10 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex space-x-1 text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed font-light">
+                                "Sog'lomlashtirish kursida umurtqa churrasi (gryja) bo'yicha qatnashdim. Hech qanday dorilarsiz jismoniy mashg'ulotlar va emotsional tozalanish orqali butunlay og'riqsiz yashayapman."
+                            </p>
+                        </div>
+                        <div class="flex items-center space-x-3 pt-4 border-t border-white/5">
+                            <div class="w-10 h-10 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-xs">
+                                BR
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Bekzod Rahmatov</h4>
+                                <p class="text-[10px] text-slate-400">Toshkent sh., 45 yosh</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review 4 -->
+                    <div class="t-card min-w-full md:min-w-[48%] lg:min-w-[31%] spotlight-card glass-card p-8 rounded-3xl border-brand-500/10 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex space-x-1 text-yellow-400 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed font-light">
+                                "Men Global Trainings orqali o'z kasbiy yo'nalishimda juda ko'p muvaffaqiyatlarga erishdim, biznesimdagi stressli davrlardan meditatsiya orqali asoratsiz o'tdim."
+                            </p>
+                        </div>
+                        <div class="flex items-center space-x-3 pt-4 border-t border-white/5">
+                            <div class="w-10 h-10 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold text-xs">
+                                UM
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Ulug'bek Mirzayev</h4>
+                                <p class="text-[10px] text-slate-400">Farg'ona sh., 39 yosh</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Controls -->
+                <div class="flex flex-col items-center gap-5 mt-8">
+                    <div id="testimonial-dots" class="flex items-center gap-2"></div>
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="slideTestimonials('prev')" aria-label="Oldingi sharh" class="w-12 h-12 rounded-full border border-white/10 hover:border-brand-500/50 flex items-center justify-center text-white bg-[#130926] hover:bg-brand-600 hover:scale-110 transition-all">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button onclick="slideTestimonials('next')" aria-label="Keyingi sharh" class="w-12 h-12 rounded-full border border-white/10 hover:border-brand-500/50 flex items-center justify-center text-white bg-[#130926] hover:bg-brand-600 hover:scale-110 transition-all">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 px-6 md:px-12 bg-[#130926] relative">
+        <div class="max-w-4xl mx-auto space-y-12">
+            <div class="text-center space-y-3" data-reveal="up">
+                <span class="text-brand-400 font-bold uppercase tracking-widest text-xs md:text-sm">Tez-tez beriladigan savollar</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Savollaringiz bormi?</h2>
+            </div>
+
+            <div class="space-y-4">
+
+                <!-- FAQ 1 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden border-brand-500/10 hover:border-brand-500/30 transition-all duration-300" data-reveal="up" data-delay="0">
+                    <button onclick="toggleFAQ(this)" class="w-full px-6 py-5 text-left flex items-center justify-between text-white font-bold hover:bg-white/5 transition-colors">
+                        <span>Kurslar dorilarsiz sog'likni qanday tiklaydi?</span>
+                        <i class="fa-solid fa-plus text-brand-300 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-black/10">
+                        <p class="p-6 text-sm text-slate-300 font-light leading-relaxed">
+                            Bizning darslarimizda asosiy e'tibor insonning o'z kuchi va asab-endokrin tizimlarini boshqarishga, gimnastikaga va ruhiy stresslarni bartaraf qilishga qaratilgan. Ruhiyat tinchlanib, umurtqa harakati normallashganda, tana tabiiy ravishda o'z-o'zini tiklashni (auto-regulyatsiya) boshlaydi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden border-brand-500/10 hover:border-brand-500/30 transition-all duration-300" data-reveal="up" data-delay="100">
+                    <button onclick="toggleFAQ(this)" class="w-full px-6 py-5 text-left flex items-center justify-between text-white font-bold hover:bg-white/5 transition-colors">
+                        <span>Mashg'ulotlar qayerda va qay tarzda bo'lib o'tadi?</span>
+                        <i class="fa-solid fa-plus text-brand-300 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-black/10">
+                        <p class="p-6 text-sm text-slate-300 font-light leading-relaxed">
+                            Mashg'ulotlar Toshkent shahridagi markazimizda (Chilonzor tumani, Kichik halqa yo'li 17A da) hamda onlayn formatda (Zoom orqali) o'tkaziladi. Kurs davomida har bir kishining holati alohida nazorat qilinadi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden border-brand-500/10 hover:border-brand-500/30 transition-all duration-300" data-reveal="up" data-delay="200">
+                    <button onclick="toggleFAQ(this)" class="w-full px-6 py-5 text-left flex items-center justify-between text-white font-bold hover:bg-white/5 transition-colors">
+                        <span>Ko'rish kursidan keyin kafolat bormi?</span>
+                        <i class="fa-solid fa-plus text-brand-300 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-black/10">
+                        <p class="p-6 text-sm text-slate-300 font-light leading-relaxed">
+                            Biz dars davomida ko'z muskullarini chiniqtirish texnikalarini o'rgatamiz. Kurs davomida qoidalarga to'g'ri rioya qilgan 95% ishtirokchilarda ko'rish darajasi 1 dan 4 dioptriygacha yaxshilanadi. Bu natijani saqlab qolish sizning keyinchalik darslarni qanchalik bajarganingizga bog'liq.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item glass-card rounded-2xl overflow-hidden border-brand-500/10 hover:border-brand-500/30 transition-all duration-300" data-reveal="up" data-delay="300">
+                    <button onclick="toggleFAQ(this)" class="w-full px-6 py-5 text-left flex items-center justify-between text-white font-bold hover:bg-white/5 transition-colors">
+                        <span>Kursga qanday ro'yxatdan o'tish mumkin?</span>
+                        <i class="fa-solid fa-plus text-brand-300 faq-icon"></i>
+                    </button>
+                    <div class="faq-content bg-black/10">
+                        <p class="p-6 text-sm text-slate-300 font-light leading-relaxed">
+                            Saytdagi "Yozilish" tugmasi orqali o'zingizga qulay kursni tanlab ismingiz va raqamingizni yozib qoldiring. Administratorimiz Feruza tez fursatda siz bilan bog'lanib, bepul konsultatsiya beradi.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 md:px-12 bg-[#0c051a] relative overflow-hidden">
+        <div class="parallax-orb absolute top-0 right-0 w-96 h-96 bg-brand-700/10 rounded-full filter blur-[120px]" data-parallax="0.18"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+
+            <!-- Left Info -->
+            <div class="lg:col-span-5 space-y-8 flex flex-col justify-between" data-reveal="left">
+                <div class="space-y-4">
+                    <span class="text-brand-400 font-bold uppercase tracking-widest text-xs md:text-sm">Aloqa & Manzil</span>
+                    <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight">Sizni markazimizda kutamiz</h2>
+                    <p class="text-slate-300 font-light leading-relaxed">
+                        Har qanday savollar yoki maslahatlar uchun biz bilan bevosita bog'laning yoki Chilonzordagi ofisimizga tashrif buyuring.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="spotlight-card flex items-center space-x-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-brand-500/30 hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-300 text-xl">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase tracking-widest">Telefon raqamimiz:</span>
+                            <a href="tel:+998900050019" class="text-white font-bold block hover:text-brand-300 transition-colors">+998 (90) 005-00-19</a>
+                        </div>
+                    </div>
+
+                    <div class="spotlight-card flex items-center space-x-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-brand-500/30 hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-300 text-xl">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase tracking-widest">Ofisimiz manzili:</span>
+                            <span class="text-white font-bold block text-sm">Toshkent sh., Chilonzor tumani, Kichik halqa yo'li 17A</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map card -->
+                <div class="h-48 bg-gradient-to-tr from-brand-950 to-purple-950 rounded-2xl border border-brand-500/20 relative overflow-hidden flex items-center justify-center p-4 hover:border-brand-500/50 transition-all group">
+                    <div class="text-center space-y-2 z-10">
+                        <i class="fa-solid fa-map-location-dot text-4xl text-brand-400 group-hover:animate-bounce"></i>
+                        <h4 class="text-xs font-bold text-white">Chilonzor, metro "Chilonzor" (1.1 km)</h4>
+                        <div class="flex justify-center space-x-2">
+                            <a href="https://yandex.ru/maps/org/global_trainings_group/17100811275/" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-yellow-500/20 border border-yellow-500/40 text-[10px] text-yellow-400 font-bold hover:bg-yellow-500 hover:text-black transition-all">
+                                <i class="fa-solid fa-route"></i> Yandex Xarita
+                            </a>
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:10px_10px]"></div>
+                </div>
+            </div>
+
+            <!-- Right Form -->
+            <div class="lg:col-span-7" data-reveal="right" data-delay="150">
+                <div class="spotlight-card glass-card rounded-3xl p-8 md:p-12 border-brand-500/20 shadow-2xl space-y-6 flex flex-col justify-between h-full">
+                    <div class="space-y-2">
+                        <h3 class="text-2xl font-bold text-white">Bizga xabar yuboring</h3>
+                        <p class="text-xs text-slate-400">Bepul konsultatsiya olish uchun ismingiz va raqamingizni qoldiring.</p>
+                    </div>
+
+                    <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div class="space-y-1">
+                            <label for="form-name" class="text-xs font-semibold text-slate-300">Sizning ismingiz</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"><i class="fa-regular fa-user"></i></span>
+                                <input type="text" id="form-name" required placeholder="Masalan: Dilshodbek" class="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-brand-500 focus:shadow-lg focus:shadow-brand-500/10 focus:outline-none text-white text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label for="form-phone" class="text-xs font-semibold text-slate-300">Telefon raqamingiz</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"><i class="fa-solid fa-phone"></i></span>
+                                <input type="tel" id="form-phone" required placeholder="+998 (90) 000-00-00" class="w-full pl-10 pr-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-brand-500 focus:shadow-lg focus:shadow-brand-500/10 focus:outline-none text-white text-sm transition-all">
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label for="form-course" class="text-xs font-semibold text-slate-300">Sizni qaysi yo'nalish qiziqtiradi?</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"><i class="fa-solid fa-layer-group"></i></span>
+                                <select id="form-course" class="w-full pl-10 pr-4 py-3 bg-[#130926] border border-white/10 rounded-xl focus:border-brand-500 focus:outline-none text-white text-sm transition-all appearance-none cursor-pointer">
+                                    <option value="Sog'lomlashtirish kursi (1-bosqich)">Sog'lomlashtirish kursi (1-bosqich)</option>
+                                    <option value="Intuitsiya va Maqsadlar">Intuitsiya va Maqsadlar (2-bosqich)</option>
+                                    <option value="Oila va juftliklar munosabati">Oila va juftliklar munosabati</option>
+                                    <option value="Antistress va Biohacking">Antistress va Biohacking</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <label for="form-msg" class="text-xs font-semibold text-slate-300">Qo'shimcha xabar (ixtiyoriy)</label>
+                            <textarea id="form-msg" rows="3" placeholder="Sizni qiynayotgan muammo yoki maqsad haqida..." class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-brand-500 focus:shadow-lg focus:shadow-brand-500/10 focus:outline-none text-white text-sm transition-all resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="ripple-btn w-full py-4 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 hover:from-brand-500 hover:to-fuchsia-500 text-white font-bold text-sm tracking-wide shadow-lg shadow-brand-500/20 hover:shadow-brand-500/40 hover:-translate-y-0.5 transition-all">
+                            Xabarni yuborish <i class="fa-solid fa-paper-plane ml-1"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-950 border-t border-white/5 py-12 px-6 md:px-12 text-slate-400 text-sm relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4 md:col-span-2">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-brain text-lg"></i>
+                    </div>
+                    <span class="text-lg font-bold text-white tracking-tight">The Global Trainings</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed font-light max-w-sm">
+                    Insonning ichki salomatligi va biologik imkoniyatlarini dori darmonlarsiz faollashtirish bilan shug'ullanuvchi eng samarali o'quv va psixologik markaz.
+                </p>
+                <div class="flex space-x-3 text-lg">
+                    <a href="https://t.me/globaltrainings" target="_blank" rel="noopener" aria-label="Telegram" class="w-9 h-9 rounded-full bg-white/5 hover:bg-brand-600 hover:text-white hover:scale-110 hover:-translate-y-1 flex items-center justify-center transition-all"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="https://instagram.com/globaltrainings" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/5 hover:bg-brand-600 hover:text-white hover:scale-110 hover:-translate-y-1 flex items-center justify-center transition-all"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://facebook.com/globaltrainings" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/5 hover:bg-brand-600 hover:text-white hover:scale-110 hover:-translate-y-1 flex items-center justify-center transition-all"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://youtube.com/globaltrainings" target="_blank" rel="noopener" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/5 hover:bg-brand-600 hover:text-white hover:scale-110 hover:-translate-y-1 flex items-center justify-center transition-all"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-xs uppercase tracking-widest">Sahifalar</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#about" class="hover:text-white hover:pl-1 transition-all">Biz haqimizda</a></li>
+                    <li><a href="#tuner" class="hover:text-white hover:pl-1 transition-all">Interaktiv test</a></li>
+                    <li><a href="#courses" class="hover:text-white hover:pl-1 transition-all">Barcha Kurslar</a></li>
+                    <li><a href="#roadmap" class="hover:text-white hover:pl-1 transition-all">Bosqichlar</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="text-white font-bold text-xs uppercase tracking-widest">Markaz</h4>
+                <p class="text-xs leading-relaxed">
+                    Dushanba - Shanba <br>
+                    09:00 - 19:00 <br>
+                    Toshkent, Chilonzor 17A
+                </p>
+                <p class="text-[10px] text-slate-500">
+                    © 2026 The Global Trainings. <br>Barcha huquqlar himoyalangan.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enrollment Modal -->
+    <div id="enroll-modal" class="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden transition-opacity duration-300 opacity-0">
+        <div class="glass-card w-full max-w-md rounded-3xl border-brand-500/30 overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300">
+            <button onclick="closeEnrollModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white hover:rotate-90 transition-all duration-300" aria-label="Yopish">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div class="p-6 md:p-8 space-y-6">
+                <div class="space-y-2 text-center">
+                    <span class="text-[10px] uppercase tracking-widest bg-brand-500/20 text-brand-300 px-3 py-1 rounded-full font-bold">Kursga Ro'yxatdan O'tish</span>
+                    <h3 id="modal-title" class="text-xl font-bold text-white leading-tight">Kurs nomi</h3>
+                    <p class="text-xs text-slate-400">Guruh faollashmoqda, joylar soni cheklangan.</p>
+                </div>
+
+                <div class="bg-black/30 p-4 rounded-xl border border-white/5 flex items-center justify-between">
+                    <span class="text-xs text-slate-300">Kurs narxi:</span>
+                    <strong id="modal-price" class="text-brand-300 text-lg">0 UZS</strong>
+                </div>
+
+                <form onsubmit="handleEnrollSubmit(event)" class="space-y-4">
+                    <div class="space-y-1">
+                        <label for="enroll-name" class="text-xs font-semibold text-slate-300">Ism va Familiyangiz</label>
+                        <input type="text" id="enroll-name" required placeholder="Masalan: Dilnoza" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-brand-500 focus:outline-none text-white text-sm transition-all">
+                    </div>
+                    <div class="space-y-1">
+                        <label for="enroll-phone" class="text-xs font-semibold text-slate-300">Telefon raqamingiz</label>
+                        <input type="tel" id="enroll-phone" required placeholder="+998 (90) 000-00-00" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-brand-500 focus:outline-none text-white text-sm transition-all">
+                    </div>
+
+                    <button type="submit" class="ripple-btn w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-fuchsia-600 hover:from-brand-500 hover:to-fuchsia-500 text-white font-bold text-sm tracking-wide shadow-lg shadow-brand-500/20 transition-all">
+                        Ro'yxatdan o'tishni tasdiqlash
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Toast -->
+    <div id="alert-box" class="fixed bottom-6 right-6 z-[80] glass-card border-brand-500/30 rounded-2xl p-4 flex items-center space-x-3 shadow-2xl max-w-sm hidden transform translate-y-10 opacity-0 transition-all duration-300">
+        <div id="alert-icon-wrapper" class="w-10 h-10 rounded-full flex items-center justify-center text-xl">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <div class="flex-grow">
+            <h4 id="alert-title" class="text-xs font-bold text-white">Xabar yuborildi</h4>
+            <p id="alert-msg" class="text-[10px] text-slate-300 mt-0.5">Siz bilan tezda bog'lanamiz!</p>
+        </div>
+        <button onclick="closeAlert()" class="text-slate-400 hover:text-white" aria-label="Yopish"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Back to top with progress ring -->
+    <button id="back-to-top" aria-label="Yuqoriga qaytish">
+        <svg width="52" height="52" viewBox="0 0 52 52"><circle id="btt-ring" cx="26" cy="26" r="26"/></svg>
+        <i class="fa-solid fa-arrow-up relative z-10"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script>
+        // ============ Global state ============
+        let selectedEmotion = '';
+        let currentTunerStep = 1;
+        let breathingInterval = null;
+        let breathingPhase = 0;
+        let gameScore = 0;
+        let gameTimeLeft = 10;
+        let gameActive = false;
+        let gameTimerInterval = null;
+        let currentSlideIndex = 0;
+        let testimonialAutoplay = null;
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isTouchDevice = window.matchMedia('(hover: none)').matches;
+
+        // ============ Preloader ============
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('loaded');
+            }, 450);
+        });
+        // Safety fallback if load event is delayed by slow CDN assets
+        setTimeout(() => {
+            document.getElementById('preloader').classList.add('loaded');
+        }, 4000);
+
+        // ============ Particle starfield background ============
+        (function initParticles() {
+            if (prefersReducedMotion) return;
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            let mouse = { x: -9999, y: -9999 };
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const COUNT = Math.min(90, Math.floor(window.innerWidth / 16));
+            for (let i = 0; i < COUNT; i++) {
+                particles.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    r: Math.random() * 1.8 + 0.4,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: (Math.random() - 0.5) * 0.25,
+                    tw: Math.random() * Math.PI * 2
+                });
+            }
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+
+            function tick() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.tw += 0.02;
+
+                    // Gentle attraction away from cursor for a "living" field
+                    const dx = p.x - mouse.x, dy = p.y - mouse.y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 130 && dist > 0.1) {
+                        p.x += (dx / dist) * 0.5;
+                        p.y += (dy / dist) * 0.5;
+                    }
+
+                    if (p.x < -10) p.x = canvas.width + 10;
+                    if (p.x > canvas.width + 10) p.x = -10;
+                    if (p.y < -10) p.y = canvas.height + 10;
+                    if (p.y > canvas.height + 10) p.y = -10;
+
+                    const alpha = 0.25 + Math.abs(Math.sin(p.tw)) * 0.45;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(168, 85, 247, ${alpha})`;
+                    ctx.fill();
+                }
+
+                // Connecting lines between close particles
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const a = particles[i], b = particles[j];
+                        const d = Math.hypot(a.x - b.x, a.y - b.y);
+                        if (d < 110) {
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.strokeStyle = `rgba(139, 92, 246, ${0.09 * (1 - d / 110)})`;
+                            ctx.lineWidth = 0.7;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(tick);
+            }
+            tick();
+        })();
+
+        // ============ Cursor aura ============
+        (function initCursorAura() {
+            if (isTouchDevice || prefersReducedMotion) return;
+            const aura = document.getElementById('cursor-aura');
+            let tx = 0, ty = 0, cx = 0, cy = 0;
+            window.addEventListener('mousemove', (e) => {
+                tx = e.clientX;
+                ty = e.clientY;
+                aura.style.opacity = '1';
+            });
+            function follow() {
+                cx += (tx - cx) * 0.08;
+                cy += (ty - cy) * 0.08;
+                aura.style.left = cx + 'px';
+                aura.style.top = cy + 'px';
+                requestAnimationFrame(follow);
+            }
+            follow();
+        })();
+
+        // ============ Reveal on scroll (staggered) ============
+        (function initReveal() {
+            const els = document.querySelectorAll('[data-reveal], .reveal-element');
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = parseInt(entry.target.dataset.delay || '0', 10);
+                        setTimeout(() => {
+                            entry.target.classList.add('revealed', 'active');
+                        }, delay);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+            els.forEach(el => obs.observe(el));
+        })();
+
+        // ============ Animated counters ============
+        (function initCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count, 10);
+                    const format = el.dataset.format || '';
+                    const duration = 1800;
+                    const start = performance.now();
+
+                    function frame(now) {
+                        const progress = Math.min((now - start) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const value = Math.round(target * eased);
+                        if (format === 'k' && value >= 1000) {
+                            el.textContent = (value / 1000).toFixed(value % 1000 === 0 ? 0 : 1) + 'k';
+                        } else if (format === 'comma') {
+                            el.textContent = value.toLocaleString('en-US').replace(/,/g, ',');
+                        } else {
+                            el.textContent = value;
+                        }
+                        if (progress < 1) requestAnimationFrame(frame);
+                    }
+                    requestAnimationFrame(frame);
+                    obs.unobserve(el);
+                });
+            }, { threshold: 0.5 });
+            counters.forEach(c => obs.observe(c));
+        })();
+
+        // ============ Typewriter in hero ============
+        (function initTypewriter() {
+            const el = document.getElementById('typewriter');
+            if (!el || prefersReducedMotion) return;
+            const phrases = [
+                "dori-darmonsiz tiklang!",
+                "tabiiy yo'l bilan kuchaytiring!",
+                "ichki energiya bilan yangilang!"
+            ];
+            let phraseIdx = 0, charIdx = 0, deleting = false;
+            el.textContent = '';
+
+            function type() {
+                const current = phrases[phraseIdx];
+                if (!deleting) {
+                    charIdx++;
+                    el.textContent = current.slice(0, charIdx);
+                    if (charIdx === current.length) {
+                        deleting = true;
+                        setTimeout(type, 2600);
+                        return;
+                    }
+                    setTimeout(type, 55);
+                } else {
+                    charIdx--;
+                    el.textContent = current.slice(0, charIdx);
+                    if (charIdx === 0) {
+                        deleting = false;
+                        phraseIdx = (phraseIdx + 1) % phrases.length;
+                        setTimeout(type, 350);
+                        return;
+                    }
+                    setTimeout(type, 28);
+                }
+            }
+            setTimeout(type, 900);
+        })();
+
+        // ============ Scroll-driven effects (progress, header, parallax, timeline, back-to-top, scrollspy) ============
+        (function initScrollEffects() {
+            const progressBar = document.getElementById('scroll-progress');
+            const header = document.getElementById('main-header');
+            const backToTop = document.getElementById('back-to-top');
+            const bttRing = document.getElementById('btt-ring');
+            const parallaxEls = document.querySelectorAll('.parallax-orb');
+            const timelineWrap = document.getElementById('timeline-wrap');
+            const timelineFill = document.getElementById('timeline-fill');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = ['about', 'tuner', 'roadmap', 'courses', 'testimonials'].map(id => document.getElementById(id));
+            const RING_LEN = 163;
+            let ticking = false;
+
+            function onScroll() {
+                const scrollY = window.scrollY;
+                const docH = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docH > 0 ? scrollY / docH : 0;
+
+                // Top progress bar
+                progressBar.style.width = (pct * 100) + '%';
+
+                // Sticky header
+                if (scrollY > 50) {
+                    header.classList.add('glass-card', 'py-3', 'shadow-xl');
+                    header.classList.remove('py-4');
+                } else {
+                    header.classList.remove('glass-card', 'py-3', 'shadow-xl');
+                    header.classList.add('py-4');
+                }
+
+                // Back-to-top visibility + ring progress
+                if (scrollY > 600) backToTop.classList.add('visible');
+                else backToTop.classList.remove('visible');
+                bttRing.style.strokeDashoffset = RING_LEN * (1 - pct);
+
+                // Parallax orbs
+                if (!prefersReducedMotion) {
+                    parallaxEls.forEach(el => {
+                        const speed = parseFloat(el.dataset.parallax || '0.2');
+                        el.style.transform = `translateY(${scrollY * speed}px)`;
+                    });
+                }
+
+                // Timeline draw fill
+                if (timelineWrap && timelineFill) {
+                    const rect = timelineWrap.getBoundingClientRect();
+                    const vh = window.innerHeight;
+                    const progress = Math.min(Math.max((vh * 0.75 - rect.top) / rect.height, 0), 1);
+                    timelineFill.style.height = (progress * 100) + '%';
+                }
+
+                // Scrollspy
+                let activeId = null;
+                sections.forEach(sec => {
+                    if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.4) {
+                        activeId = sec.id;
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.toggle('nav-active', link.getAttribute('href') === '#' + activeId);
+                });
+
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(onScroll);
+                    ticking = true;
+                }
+            }, { passive: true });
+            onScroll();
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        })();
+
+        // ============ 3D tilt on cards ============
+        (function initTilt() {
+            if (isTouchDevice || prefersReducedMotion) return;
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width - 0.5;
+                    const py = (e.clientY - rect.top) / rect.height - 0.5;
+                    card.style.transform = `perspective(900px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg) translateY(-4px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        })();
+
+        // ============ Spotlight (mouse-follow glow inside cards) ============
+        (function initSpotlight() {
+            if (isTouchDevice) return;
+            document.querySelectorAll('.spotlight-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                    card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+                });
+            });
+        })();
+
+        // ============ Magnetic buttons ============
+        (function initMagnetic() {
+            if (isTouchDevice || prefersReducedMotion) return;
+            document.querySelectorAll('.magnetic-btn').forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const dx = e.clientX - (rect.left + rect.width / 2);
+                    const dy = e.clientY - (rect.top + rect.height / 2);
+                    btn.style.transform = `translate(${dx * 0.18}px, ${dy * 0.3}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = '';
+                });
+            });
+        })();
+
+        // ============ Ripple effect ============
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('.ripple-btn');
+            if (!btn) return;
+            const rect = btn.getBoundingClientRect();
+            const wave = document.createElement('span');
+            const size = Math.max(rect.width, rect.height);
+            wave.className = 'ripple-wave';
+            wave.style.width = wave.style.height = size + 'px';
+            wave.style.left = (e.clientX - rect.left - size / 2) + 'px';
+            wave.style.top = (e.clientY - rect.top - size / 2) + 'px';
+            btn.appendChild(wave);
+            setTimeout(() => wave.remove(), 700);
+        });
+
+        // ============ Mobile drawer ============
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.className = mobileMenu.classList.contains('hidden')
+                ? 'fa-solid fa-bars-staggered text-2xl'
+                : 'fa-solid fa-xmark text-2xl';
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.querySelector('i').className = 'fa-solid fa-bars-staggered text-2xl';
+            });
+        });
+
+        // ============ Course Filtering (with fade animation) ============
+        function filterCourses(category, btnEl) {
+            const cards = document.querySelectorAll('.course-card');
+            const btns = document.querySelectorAll('.filter-btn');
+
+            btns.forEach(btn => {
+                btn.className = "filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:text-white border border-white/5 hover:border-white/10 transition-all";
+            });
+            btnEl.className = "filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-brand-500 text-white border border-brand-500/20 transition-all shadow-lg shadow-brand-500/30";
+
+            cards.forEach(card => {
+                const match = category === 'barchasi' || card.getAttribute('data-category') === category;
+                if (match) {
+                    card.style.display = 'flex';
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(18px) scale(0.97)';
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = '';
+                        });
+                    });
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // ============ Testimonial Carousel ============
+        function visibleTestimonialSlides() {
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 768) return 2;
+            return 1;
+        }
+
+        function maxTestimonialIndex() {
+            const total = document.getElementById('testimonial-container').children.length;
+            return Math.max(total - visibleTestimonialSlides(), 0);
+        }
+
+        function goToSlide(index) {
+            const container = document.getElementById('testimonial-container');
+            const cards = container.children;
+            const maxIdx = maxTestimonialIndex();
+            currentSlideIndex = Math.min(Math.max(index, 0), maxIdx);
+            const cardWidth = cards[0].getBoundingClientRect().width + 24;
+            container.style.transform = `translateX(-${currentSlideIndex * cardWidth}px)`;
+            updateDots();
+        }
+
+        function slideTestimonials(dir) {
+            const maxIdx = maxTestimonialIndex();
+            if (dir === 'next') {
+                goToSlide(currentSlideIndex >= maxIdx ? 0 : currentSlideIndex + 1);
+            } else {
+                goToSlide(currentSlideIndex <= 0 ? maxIdx : currentSlideIndex - 1);
+            }
+            restartAutoplay();
+        }
+
+        function buildDots() {
+            const dotsWrap = document.getElementById('testimonial-dots');
+            dotsWrap.innerHTML = '';
+            for (let i = 0; i <= maxTestimonialIndex(); i++) {
+                const dot = document.createElement('button');
+                dot.className = 't-dot' + (i === currentSlideIndex ? ' active' : '');
+                dot.setAttribute('aria-label', 'Sharh ' + (i + 1));
+                dot.addEventListener('click', () => { goToSlide(i); restartAutoplay(); });
+                dotsWrap.appendChild(dot);
+            }
+        }
+
+        function updateDots() {
+            document.querySelectorAll('.t-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === currentSlideIndex);
+            });
+        }
+
+        function restartAutoplay() {
+            clearInterval(testimonialAutoplay);
+            if (prefersReducedMotion) return;
+            testimonialAutoplay = setInterval(() => {
+                slideTestimonialsAuto();
+            }, 5000);
+        }
+
+        function slideTestimonialsAuto() {
+            const maxIdx = maxTestimonialIndex();
+            goToSlide(currentSlideIndex >= maxIdx ? 0 : currentSlideIndex + 1);
+        }
+
+        window.addEventListener('resize', () => {
+            buildDots();
+            goToSlide(currentSlideIndex);
+        });
+
+        // Touch swipe support
+        (function initSwipe() {
+            const viewport = document.getElementById('testimonial-viewport');
+            let startX = null;
+            viewport.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
+            }, { passive: true });
+            viewport.addEventListener('touchend', (e) => {
+                if (startX === null) return;
+                const diff = e.changedTouches[0].clientX - startX;
+                if (Math.abs(diff) > 45) {
+                    slideTestimonials(diff < 0 ? 'next' : 'prev');
+                }
+                startX = null;
+            }, { passive: true });
+        })();
+
+        buildDots();
+        restartAutoplay();
+
+        // ============ FAQ Accordion ============
+        function toggleFAQ(btn) {
+            const item = btn.closest('.faq-item');
+            const content = btn.nextElementSibling;
+            const isOpen = item.classList.contains('faq-open');
+
+            // Close all
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('faq-open');
+                i.querySelector('.faq-content').style.maxHeight = '0px';
+            });
+
+            if (!isOpen) {
+                item.classList.add('faq-open');
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+        }
+
+        // ============ Tuner: step navigation ============
+        function updateTunerStep() {
+            const progressIndicator = document.getElementById('tuner-step-indicator');
+            const progressBar = document.getElementById('tuner-progress-bar');
+            const prevBtn = document.getElementById('tuner-prev-btn');
+            const nextBtn = document.getElementById('tuner-next-btn');
+
+            progressIndicator.innerText = `${Math.min(currentTunerStep, 3)} / 3`;
+            progressBar.style.width = `${(Math.min(currentTunerStep, 3) / 3) * 100}%`;
+
+            [1, 2, 3, 4].forEach(n => document.getElementById('tuner-step-' + n).classList.add('hidden'));
+
+            if (currentTunerStep === 1) {
+                document.getElementById('tuner-step-1').classList.remove('hidden');
+                prevBtn.classList.add('invisible');
+                nextBtn.innerText = "Keyingi bosqich";
+            } else if (currentTunerStep === 2) {
+                document.getElementById('tuner-step-2').classList.remove('hidden');
+                prevBtn.classList.remove('invisible');
+                nextBtn.innerText = "Keyingi bosqich";
+            } else if (currentTunerStep === 3) {
+                document.getElementById('tuner-step-3').classList.remove('hidden');
+                prevBtn.classList.remove('invisible');
+                nextBtn.innerText = "Natijalarni olish";
+            } else if (currentTunerStep === 4) {
+                document.getElementById('tuner-step-4').classList.remove('hidden');
+                prevBtn.classList.add('invisible');
+            }
+        }
+
+        function nextStep() {
+            if (currentTunerStep === 1 && !selectedEmotion) {
+                showAlert('Iltimos, kayfiyatni tanlang', 'Siz bilan ishlashni boshlash uchun holatingizni kiritishingiz lozim.', 'warning');
+                return;
+            }
+            if (currentTunerStep === 3) {
+                calculateTunerDiagnosis();
+                currentTunerStep = 4;
+                document.getElementById('tuner-nav').classList.add('hidden');
+            } else {
+                currentTunerStep++;
+            }
+            updateTunerStep();
+        }
+
+        function prevStep() {
+            if (currentTunerStep > 1) {
+                currentTunerStep--;
+                updateTunerStep();
+            }
+        }
+
+        // ============ Tuner Step 1: Emotion ============
+        function setEmotion(emotion, element) {
+            selectedEmotion = emotion;
+            document.querySelectorAll('.emotion-btn').forEach(btn => btn.classList.remove('selected'));
+            element.classList.add('selected');
+            setTimeout(() => nextStep(), 600);
+        }
+
+        // ============ Tuner Step 2: Breathing ============
+        function startBreathing() {
+            const instruction = document.getElementById('breath-instructions');
+            const secondsText = document.getElementById('breath-seconds');
+            const circle = document.getElementById('breathing-circle');
+            const outerCircle = document.getElementById('breathing-circle-outer');
+            const startBtn = document.getElementById('breath-start-btn');
+
+            clearInterval(breathingInterval);
+            startBtn.classList.add('hidden');
+
+            let secondsLeft = 4;
+            breathingPhase = 0;
+            secondsText.innerText = secondsLeft;
+            instruction.innerText = "Nafas oling (Inhale)...";
+            circle.style.transform = "scale(1.5)";
+            outerCircle.style.transform = "scale(1.7)";
+
+            breathingInterval = setInterval(() => {
+                secondsLeft--;
+                secondsText.innerText = secondsLeft;
+
+                if (secondsLeft <= 0) {
+                    if (breathingPhase === 0) {
+                        breathingPhase = 1;
+                        secondsLeft = 4;
+                        instruction.innerText = "Nafasni ushlab turing...";
+                        circle.style.transform = "scale(1.5)";
+                    } else if (breathingPhase === 1) {
+                        breathingPhase = 2;
+                        secondsLeft = 4;
+                        instruction.innerText = "Nafasni sekin chiqaring...";
+                        circle.style.transform = "scale(1)";
+                        outerCircle.style.transform = "scale(1)";
+                    } else {
+                        clearInterval(breathingInterval);
+                        instruction.innerText = "Ajoyib! Endi keyingi sinovga o'tishingiz mumkin.";
+                        secondsText.innerHTML = '<i class="fa-solid fa-check"></i>';
+                        startBtn.classList.remove('hidden');
+                        startBtn.innerText = "Qayta nafas mashqi";
+                    }
+                }
+            }, 1000);
+        }
+
+        // ============ Tuner Step 3: Reaction game ============
+        function startGame() {
+            const startPanel = document.getElementById('game-start-panel');
+            startPanel.classList.add('hidden');
+
+            gameScore = 0;
+            gameTimeLeft = 10;
+            gameActive = true;
+            document.getElementById('game-score').innerText = gameScore;
+            document.getElementById('game-timer').innerText = gameTimeLeft + 's';
+
+            moveTarget();
+
+            clearInterval(gameTimerInterval);
+            gameTimerInterval = setInterval(() => {
+                gameTimeLeft--;
+                document.getElementById('game-timer').innerText = gameTimeLeft + 's';
+                if (gameTimeLeft <= 0) endGame();
+            }, 1000);
+        }
+
+        function moveTarget() {
+            if (!gameActive) return;
+            const target = document.getElementById('glowing-target');
+            const arena = document.getElementById('game-arena');
+            const randomX = Math.floor(Math.random() * (arena.offsetWidth - 45));
+            const randomY = Math.floor(Math.random() * (arena.offsetHeight - 45));
+            target.style.left = randomX + 'px';
+            target.style.top = randomY + 'px';
+            target.style.transform = 'scale(1)';
+        }
+
+        function hitTarget() {
+            if (!gameActive) return;
+            gameScore++;
+            document.getElementById('game-score').innerText = gameScore;
+            const target = document.getElementById('glowing-target');
+            target.style.transform = 'scale(0)';
+            setTimeout(() => moveTarget(), 150);
+        }
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(gameTimerInterval);
+            document.getElementById('glowing-target').style.transform = 'scale(0)';
+
+            const startPanel = document.getElementById('game-start-panel');
+            startPanel.classList.remove('hidden');
+            startPanel.innerHTML = `
+                <div class="text-center space-y-2">
+                    <p class="text-xs text-brand-300 font-bold">Sinov yakunlandi!</p>
+                    <p class="text-lg font-bold text-white">To'plangan ochko: ${gameScore}</p>
+                    <button onclick="startGame()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white">
+                        Qayta boshlash
+                    </button>
+                </div>
+            `;
+        }
+
+        // ============ Tuner Step 4: Diagnosis ============
+        function calculateTunerDiagnosis() {
+            const diagText = document.getElementById('diagnosis-text');
+            const courseTitle = document.getElementById('rec-course-title');
+            const recIcon = document.querySelector('#rec-course-card i');
+
+            let diagnosisResult = "";
+            let recommendedCourse = "";
+
+            if (selectedEmotion === 'charchoq' || selectedEmotion === 'stress') {
+                diagnosisResult = `Sizda hozirda charchoq va hissiy charchash darajasi o'rtacha darajadan balandroq. Diqqat darajangiz (${gameScore} ochko) asab yuklamasidan kelib chiqib biroz sustlashgan. Sizga birinchi o'rinda dori darmonsiz immun tizimini tiklash va asab to'qimalarini bo'shashtirish kursi tavsiya etiladi.`;
+                recommendedCourse = "Sog'lomlashtirish kursi (1-bosqich)";
+                recIcon.className = "fa-solid fa-heart-pulse";
+            } else if (gameScore < 5) {
+                diagnosisResult = `Sizning jismoniy diqqat tezligingiz (${gameScore} ochko) biroz charchaganligingizni yoki diqqat yetishmasligini ko'rsatmoqda. Bu ko'rish muskullari hamda bosh miya faoliyati bilan ko'proq ishlash zarurligini bildiradi.`;
+                recommendedCourse = "Intuitsiyani Rivojlantirish & Qalb";
+                recIcon.className = "fa-solid fa-eye";
+            } else {
+                diagnosisResult = `Tabriklaymiz! Sizning hissiy muvozanatingiz barqaror, diqqat tezligingiz (${gameScore} ochko) hamda reaksiya qobiliyatingiz a'lo darajada. O'z salohiyatingizni yanada oshirish va hayot yo'nalishida professional bo'lish uchun bioxaking va muvaffaqiyat kursini tavsiya etamiz.`;
+                recommendedCourse = "Antistress, Bioxaking va Meditatsiya";
+                recIcon.className = "fa-solid fa-bolt";
+            }
+
+            diagText.innerText = diagnosisResult;
+            courseTitle.innerText = recommendedCourse;
+        }
+
+        function restartTuner() {
+            selectedEmotion = '';
+            currentTunerStep = 1;
+            gameScore = 0;
+            clearInterval(breathingInterval);
+            clearInterval(gameTimerInterval);
+            gameActive = false;
+
+            document.querySelectorAll('.emotion-btn').forEach(btn => btn.classList.remove('selected'));
+            document.getElementById('breath-start-btn').classList.remove('hidden');
+            document.getElementById('breath-start-btn').innerText = "Mashqni boshlash";
+            document.getElementById('breath-seconds').innerText = "4";
+            document.getElementById('breath-instructions').innerText = "Nafas olishga tayyorlaning...";
+            document.getElementById('breathing-circle').style.transform = "";
+            document.getElementById('breathing-circle-outer').style.transform = "";
+
+            document.getElementById('game-start-panel').innerHTML = `
+                <button onclick="startGame()" class="ripple-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg hover:shadow-brand-500/30 transition-all">
+                    Start Test
+                </button>
+            `;
+
+            document.getElementById('tuner-nav').classList.remove('hidden');
+            updateTunerStep();
+        }
+
+        // ============ Enrollment Modal ============
+        function openEnrollModal(courseName, price) {
+            const modal = document.getElementById('enroll-modal');
+            document.getElementById('modal-title').innerText = courseName;
+            document.getElementById('modal-price').innerText = price;
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('.glass-card').classList.remove('scale-95');
+            }, 50);
+        }
+
+        function closeEnrollModal() {
+            const modal = document.getElementById('enroll-modal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('.glass-card').classList.add('scale-95');
+            document.body.style.overflow = '';
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        // Close modal on backdrop click / Escape
+        document.getElementById('enroll-modal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeEnrollModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !document.getElementById('enroll-modal').classList.contains('hidden')) {
+                closeEnrollModal();
+            }
+        });
+
+        // ============ Toast alerts ============
+        let alertTimeout = null;
+        function showAlert(title, msg, type = 'success') {
+            const alertBox = document.getElementById('alert-box');
+            const iconWrapper = document.getElementById('alert-icon-wrapper');
+
+            document.getElementById('alert-title').innerText = title;
+            document.getElementById('alert-msg').innerText = msg;
+
+            if (type === 'success') {
+                iconWrapper.className = "w-10 h-10 rounded-full flex items-center justify-center text-xl bg-green-500/10 text-green-400";
+                iconWrapper.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else if (type === 'warning') {
+                iconWrapper.className = "w-10 h-10 rounded-full flex items-center justify-center text-xl bg-yellow-500/10 text-yellow-400";
+                iconWrapper.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+            } else {
+                iconWrapper.className = "w-10 h-10 rounded-full flex items-center justify-center text-xl bg-red-500/10 text-red-400";
+                iconWrapper.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+            }
+
+            alertBox.classList.remove('hidden');
+            setTimeout(() => {
+                alertBox.classList.remove('translate-y-10', 'opacity-0');
+            }, 50);
+
+            clearTimeout(alertTimeout);
+            alertTimeout = setTimeout(() => closeAlert(), 4500);
+        }
+
+        function closeAlert() {
+            const alertBox = document.getElementById('alert-box');
+            alertBox.classList.add('translate-y-10', 'opacity-0');
+            setTimeout(() => alertBox.classList.add('hidden'), 300);
+        }
+
+        // ============ Forms ============
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('form-name').value;
+            const phone = document.getElementById('form-phone').value;
+
+            showAlert(
+                "Murojaatingiz qabul qilindi!",
+                `Hurmatli ${name}, tez orada administratorimiz siz bilan ${phone} raqami orqali bog'lanadi.`,
+                "success"
+            );
+            event.target.reset();
+        }
+
+        function handleEnrollSubmit(event) {
+            event.preventDefault();
+            const courseName = document.getElementById('modal-title').innerText;
+            closeEnrollModal();
+            showAlert(
+                "Siz muvaffaqiyatli yozildingiz!",
+                `Siz ${courseName} uchun ruxsat oldingiz. Koordinatorimiz Feruza tezda aloqaga chiqadi.`,
+                "success"
+            );
+            event.target.reset();
+        }
+
+        // ============ Cleanup ============
+        window.addEventListener('beforeunload', () => {
+            clearInterval(breathingInterval);
+            clearInterval(gameTimerInterval);
+            clearInterval(testimonialAutoplay);
+        });
+    </script>
+</body>
+</html>
